@@ -12,6 +12,9 @@
   "nameE": "",
   "winnerName": "",
   "_SetupImage": "",
+  "filone3": "",
+  "filone2": "",
+  "filone1": "",
   "round": 0,
   "hub": "",
   "caso": "",
@@ -225,7 +228,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 135
+    "line": 138
    }
   },
   "SalePrologo": {
@@ -323,7 +326,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 149
+    "line": 152
    }
   },
   "CasoGiocatore": {
@@ -423,7 +426,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 165
+    "line": 168
    }
   },
   "PreparaFolla": {
@@ -531,7 +534,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 174
+    "line": 177
    }
   },
   "Traguardi": {
@@ -742,7 +745,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 185
+    "line": 188
    }
   },
   "AzzeraTraguardi": {
@@ -781,7 +784,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 208
+    "line": 211
    }
   },
   "PosaTraguardi": {
@@ -823,7 +826,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 214
+    "line": 217
    }
   },
   "TkCreepy": {
@@ -1002,7 +1005,7 @@
    },
    "source": {
     "file": "00-inizio.story",
-    "line": 220
+    "line": 223
    }
   },
   "TkInsanity": {
@@ -1168,7 +1171,7 @@
    },
    "source": {
     "file": "00-inizio.story",
-    "line": 242
+    "line": 245
    }
   },
   "TkChemistry": {
@@ -1334,7 +1337,7 @@
    },
    "source": {
     "file": "00-inizio.story",
-    "line": 263
+    "line": 266
    }
   },
   "TkVP": {
@@ -1513,7 +1516,7 @@
    },
    "source": {
     "file": "00-inizio.story",
-    "line": 284
+    "line": 287
    }
   },
   "ChiSei": {
@@ -1685,7 +1688,7 @@
    },
    "source": {
     "file": "00-inizio.story",
-    "line": 307
+    "line": 310
    }
   },
   "Bevi": {
@@ -2229,7 +2232,7 @@
    },
    "source": {
     "file": "00-inizio.story",
-    "line": 330
+    "line": 333
    }
   },
   "BeviEffetti": {
@@ -2666,7 +2669,7 @@
    "fragments": {},
    "source": {
     "file": "00-inizio.story",
-    "line": 379
+    "line": 382
    }
   },
   "SaleG1Intro": {
@@ -3961,6 +3964,13 @@
     "chiudi": [
      {
       "t": "set",
+      "var": "filone1",
+      "value": {
+       "lit": "a"
+      }
+     },
+     {
+      "t": "set",
       "var": "sospetto",
       "value": {
        "op": "-",
@@ -4000,6 +4010,13 @@
     ],
     "lavora": [
      {
+      "t": "set",
+      "var": "filone1",
+      "value": {
+       "lit": "b"
+      }
+     },
+     {
       "t": "text",
       "key": "G1JournalFine.11",
       "kind": "narrative"
@@ -4026,6 +4043,13 @@
      }
     ],
     "vendi": [
+     {
+      "t": "set",
+      "var": "filone1",
+      "value": {
+       "lit": "a"
+      }
+     },
      {
       "t": "set",
       "var": "sospetto",
@@ -4145,12 +4169,6 @@
      }
     },
     {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
      "t": "if",
      "branches": [
       {
@@ -4205,9 +4223,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evTomba"
+         "op": "not",
+         "a": {
+          "var": "evTomba"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone1"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -4255,9 +4285,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evMuratori"
+         "op": "not",
+         "a": {
+          "var": "evMuratori"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone1"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -4305,9 +4347,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evParco"
+         "op": "not",
+         "a": {
+          "var": "evParco"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone1"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -4414,6 +4468,18 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R1.20",
      "reveal": "0",
@@ -4441,7 +4507,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 90
+    "line": 93
    }
   },
   "G1Cantiere": {
@@ -4629,7 +4695,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 136
+    "line": 140
    }
   },
   "G1Tomba": {
@@ -4773,7 +4839,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 161
+    "line": 165
    }
   },
   "G1Muratori": {
@@ -4950,7 +5016,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 182
+    "line": 186
    }
   },
   "G1Parco": {
@@ -5114,7 +5180,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 205
+    "line": 209
    }
   },
   "G1Duello": {
@@ -5278,7 +5344,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 227
+    "line": 231
    }
   },
   "G1Parroco": {
@@ -5436,7 +5502,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 249
+    "line": 253
    }
   },
   "G1Nozze": {
@@ -5580,7 +5646,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 271
+    "line": 275
    }
   },
   "G1Ronda": {
@@ -5757,7 +5823,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 289
+    "line": 293
    }
   },
   "G1Chiromante": {
@@ -5966,7 +6032,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 313
+    "line": 317
    }
   },
   "G1Sale": {
@@ -6124,7 +6190,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 335
+    "line": 339
    }
   },
   "G1SaleSetup": {
@@ -6183,7 +6249,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 356
+    "line": 360
    }
   },
   "G1Cronaca1": {
@@ -6379,7 +6445,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 365
+    "line": 369
    }
   },
   "VociSale": {
@@ -6495,7 +6561,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 386
+    "line": 390
    }
   },
   "BeviChi": {
@@ -6519,7 +6585,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 400
+    "line": 404
    }
   },
   "Assegno": {
@@ -6665,7 +6731,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 404
+    "line": 408
    }
   },
   "AvvistamentoChi": {
@@ -6689,7 +6755,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 423
+    "line": 427
    }
   },
   "Avvistamento": {
@@ -7241,7 +7307,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 427
+    "line": 431
    }
   },
   "G1R2": {
@@ -7309,18 +7375,6 @@
      "var": "hub",
      "value": {
       "lit": "G1R2"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociSale"
      }
     },
     {
@@ -7428,9 +7482,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evDuello"
+         "op": "not",
+         "a": {
+          "var": "evDuello"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone1"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -7478,9 +7544,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evParroco"
+         "op": "not",
+         "a": {
+          "var": "evParroco"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone1"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -7637,6 +7715,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociSale"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R1.20",
      "reveal": "0",
@@ -7664,7 +7760,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 471
+    "line": 475
    }
   },
   "G1Interrogatorio": {
@@ -7878,7 +7974,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 522
+    "line": 527
    }
   },
   "G1Lomax": {
@@ -8067,7 +8163,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 549
+    "line": 554
    }
   },
   "G1ApprendistaChi": {
@@ -8091,7 +8187,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 575
+    "line": 580
    }
   },
   "G1Apprendista": {
@@ -8355,7 +8451,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 579
+    "line": 584
    }
   },
   "G1Manicomio": {
@@ -8488,7 +8584,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 605
+    "line": 610
    }
   },
   "G1ManicomioVoto": {
@@ -8559,7 +8655,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 620
+    "line": 625
    }
   },
   "G1ManicomioEsito": {
@@ -8731,7 +8827,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 630
+    "line": 635
    }
   },
   "G1Cronaca2": {
@@ -8945,7 +9041,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 651
+    "line": 656
    }
   },
   "G1R3": {
@@ -9040,18 +9136,6 @@
      }
     },
     {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociSale"
-     }
-    },
-    {
      "t": "if",
      "branches": [
       {
@@ -9064,9 +9148,21 @@
          "branches": [
           {
            "cond": {
-            "op": "not",
+            "op": "&&",
             "a": {
-             "var": "evAsilo"
+             "op": "not",
+             "a": {
+              "var": "evAsilo"
+             }
+            },
+            "b": {
+             "op": "!=",
+             "a": {
+              "var": "filone1"
+             },
+             "b": {
+              "lit": "b"
+             }
             }
            },
            "body": [
@@ -9242,9 +9338,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evNozze"
+         "op": "not",
+         "a": {
+          "var": "evNozze"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone1"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -9292,9 +9400,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evRonda"
+         "op": "not",
+         "a": {
+          "var": "evRonda"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone1"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -9416,6 +9536,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociSale"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R3.27",
      "reveal": "0",
@@ -9443,7 +9581,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 672
+    "line": 677
    }
   },
   "G1Fucina": {
@@ -9653,7 +9791,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 733
+    "line": 739
    }
   },
   "G1Asilo": {
@@ -9846,7 +9984,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 760
+    "line": 766
    }
   },
   "G1Silas": {
@@ -10015,7 +10153,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 787
+    "line": 793
    }
   },
   "G1Perizia": {
@@ -10133,7 +10271,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 812
+    "line": 818
    }
   },
   "G1Bara": {
@@ -10252,7 +10390,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 827
+    "line": 833
    }
   },
   "G1PadreVoto": {
@@ -10408,7 +10546,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 843
+    "line": 849
    }
   },
   "G1PadreEsito": {
@@ -10510,7 +10648,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 861
+    "line": 867
    }
   },
   "G1Lapide": {
@@ -10701,7 +10839,7 @@
    },
    "source": {
     "file": "10-generazione1.story",
-    "line": 875
+    "line": 881
    }
   },
   "G1Chiusura": {
@@ -10830,7 +10968,7 @@
    "fragments": {},
    "source": {
     "file": "10-generazione1.story",
-    "line": 900
+    "line": 906
    }
   },
   "SaleG2Intro": {
@@ -12258,6 +12396,13 @@
     "vendi": [
      {
       "t": "set",
+      "var": "filone2",
+      "value": {
+       "lit": "a"
+      }
+     },
+     {
+      "t": "set",
       "var": "sospetto",
       "value": {
        "op": "-",
@@ -12296,6 +12441,13 @@
      }
     ],
     "rifiuta": [
+     {
+      "t": "set",
+      "var": "filone2",
+      "value": {
+       "lit": "b"
+      }
+     },
      {
       "t": "text",
       "key": "G2SognoFine.10",
@@ -12399,18 +12551,6 @@
      "var": "hub",
      "value": {
       "lit": "G2R1"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociSale"
      }
     },
     {
@@ -12518,9 +12658,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evElezioni"
+         "op": "not",
+         "a": {
+          "var": "evElezioni"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -12570,18 +12722,30 @@
        "cond": {
         "op": "&&",
         "a": {
-         "op": "not",
+         "op": "&&",
          "a": {
-          "var": "evLapide2"
+          "op": "not",
+          "a": {
+           "var": "evLapide2"
+          }
+         },
+         "b": {
+          "op": "!=",
+          "a": {
+           "var": "lapide"
+          },
+          "b": {
+           "lit": ""
+          }
          }
         },
         "b": {
          "op": "!=",
          "a": {
-          "var": "lapide"
+          "var": "filone2"
          },
          "b": {
-          "lit": ""
+          "lit": "a"
          }
         }
        },
@@ -12630,9 +12794,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evSindacato"
+         "op": "not",
+         "a": {
+          "var": "evSindacato"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -12739,6 +12915,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociSale"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R1.20",
      "reveal": "0",
@@ -12766,7 +12960,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 90
+    "line": 92
    }
   },
   "G2Ada": {
@@ -13015,7 +13209,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 142
+    "line": 145
    }
   },
   "G2Elezioni": {
@@ -13179,7 +13373,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 172
+    "line": 175
    }
   },
   "G2Lapide": {
@@ -13345,7 +13539,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 194
+    "line": 197
    }
   },
   "G2Chiave": {
@@ -13473,7 +13667,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 215
+    "line": 218
    }
   },
   "G2Sindacato": {
@@ -13650,7 +13844,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 232
+    "line": 235
    }
   },
   "G2Banca": {
@@ -13824,7 +14018,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 255
+    "line": 258
    }
   },
   "G2BigliettoA": {
@@ -14016,7 +14210,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 278
+    "line": 281
    }
   },
   "G2BigliettoB": {
@@ -14208,7 +14402,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 278
+    "line": 281
    }
   },
   "G2BigliettoC": {
@@ -14400,7 +14594,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 278
+    "line": 281
    }
   },
   "G2BigliettoD": {
@@ -14592,7 +14786,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 278
+    "line": 281
    }
   },
   "G2BigliettoFine": {
@@ -14787,7 +14981,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 302
+    "line": 305
    }
   },
   "G2Cronaca1": {
@@ -14956,7 +15150,7 @@
    "fragments": {},
    "source": {
     "file": "20-generazione2.story",
-    "line": 324
+    "line": 327
    }
   },
   "G2R2": {
@@ -15027,25 +15221,25 @@
      }
     },
     {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociSale"
-     }
-    },
-    {
      "t": "if",
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evFesta"
+         "op": "not",
+         "a": {
+          "var": "evFesta"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -15093,9 +15287,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evTeatro"
+         "op": "not",
+         "a": {
+          "var": "evTeatro"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -15143,9 +15349,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evBecchino"
+         "op": "not",
+         "a": {
+          "var": "evBecchino"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -15255,9 +15473,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evPadiglione"
+         "op": "not",
+         "a": {
+          "var": "evPadiglione"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -15379,6 +15609,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociSale"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R1.20",
      "reveal": "0",
@@ -15406,7 +15654,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 342
+    "line": 345
    }
   },
   "G2Festa": {
@@ -15656,7 +15904,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 394
+    "line": 398
    }
   },
   "G2Becchino": {
@@ -15771,7 +16019,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 425
+    "line": 429
    }
   },
   "G2Padiglione": {
@@ -15886,7 +16134,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 441
+    "line": 445
    }
   },
   "G2Teatro": {
@@ -16061,7 +16309,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 457
+    "line": 461
    }
   },
   "G2Libro": {
@@ -16194,7 +16442,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 481
+    "line": 485
    }
   },
   "G2Carew": {
@@ -16338,7 +16586,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 500
+    "line": 504
    }
   },
   "G2Funerale": {
@@ -16564,7 +16812,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 518
+    "line": 522
    }
   },
   "G2Cronaca2": {
@@ -16718,7 +16966,7 @@
    "fragments": {},
    "source": {
     "file": "20-generazione2.story",
-    "line": 545
+    "line": 549
    }
   },
   "G2R3": {
@@ -16816,18 +17064,6 @@
      "var": "hub",
      "value": {
       "lit": "G2R3"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociSale"
      }
     },
     {
@@ -16935,9 +17171,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evRicatto"
+         "op": "not",
+         "a": {
+          "var": "evRicatto"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -16985,9 +17233,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evBastone"
+         "op": "not",
+         "a": {
+          "var": "evBastone"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -17035,9 +17295,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evChiesa"
+         "op": "not",
+         "a": {
+          "var": "evChiesa"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone2"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -17109,6 +17381,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociSale"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R3.27",
      "reveal": "0",
@@ -17136,7 +17426,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 562
+    "line": 566
    }
   },
   "G2Ricatto": {
@@ -17313,7 +17603,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 612
+    "line": 617
    }
   },
   "G2Bastone": {
@@ -17435,7 +17725,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 635
+    "line": 640
    }
   },
   "G2Ezra": {
@@ -17643,7 +17933,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 652
+    "line": 657
    }
   },
   "G2Lomax": {
@@ -17872,7 +18162,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 679
+    "line": 684
    }
   },
   "G2Chiesa": {
@@ -18032,7 +18322,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 707
+    "line": 712
    }
   },
   "G2Accusa": {
@@ -18243,7 +18533,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 729
+    "line": 734
    }
   },
   "G2Offerta": {
@@ -18352,7 +18642,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 753
+    "line": 758
    }
   },
   "G2AccusaChi": {
@@ -18532,7 +18822,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 766
+    "line": 771
    }
   },
   "G2Verdetto": {
@@ -18803,7 +19093,7 @@
    "fragments": {},
    "source": {
     "file": "20-generazione2.story",
-    "line": 788
+    "line": 793
    }
   },
   "G2Boccette": {
@@ -18994,7 +19284,7 @@
    },
    "source": {
     "file": "20-generazione2.story",
-    "line": 821
+    "line": 826
    }
   },
   "G2Chiusura": {
@@ -19104,7 +19394,7 @@
    "fragments": {},
    "source": {
     "file": "20-generazione2.story",
-    "line": 846
+    "line": 851
    }
   },
   "SaleG3Intro": {
@@ -20715,6 +21005,13 @@
     "brucia": [
      {
       "t": "set",
+      "var": "filone3",
+      "value": {
+       "lit": "a"
+      }
+     },
+     {
+      "t": "set",
       "var": "cappotto",
       "value": {
        "lit": "bruciato"
@@ -20762,6 +21059,13 @@
     "appendi": [
      {
       "t": "set",
+      "var": "filone3",
+      "value": {
+       "lit": "b"
+      }
+     },
+     {
+      "t": "set",
       "var": "cappotto",
       "value": {
        "lit": "appeso"
@@ -20794,6 +21098,13 @@
      }
     ],
     "teatro": [
+     {
+      "t": "set",
+      "var": "filone3",
+      "value": {
+       "lit": "b"
+      }
+     },
      {
       "t": "set",
       "var": "cappotto",
@@ -20907,18 +21218,6 @@
      }
     },
     {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociG3"
-     }
-    },
-    {
      "t": "if",
      "branches": [
       {
@@ -20973,9 +21272,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evArchivio"
+         "op": "not",
+         "a": {
+          "var": "evArchivio"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -21025,18 +21336,30 @@
        "cond": {
         "op": "&&",
         "a": {
-         "op": "not",
+         "op": "&&",
          "a": {
-          "var": "evBoccette3"
+          "op": "not",
+          "a": {
+           "var": "evBoccette3"
+          }
+         },
+         "b": {
+          "op": "==",
+          "a": {
+           "var": "boccette"
+          },
+          "b": {
+           "lit": "tenute"
+          }
          }
         },
         "b": {
-         "op": "==",
+         "op": "!=",
          "a": {
-          "var": "boccette"
+          "var": "filone3"
          },
          "b": {
-          "lit": "tenute"
+          "lit": "a"
          }
         }
        },
@@ -21085,9 +21408,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evFabbro"
+         "op": "not",
+         "a": {
+          "var": "evFabbro"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -21244,6 +21579,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociG3"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R1.20",
      "reveal": "0",
@@ -21271,7 +21624,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 109
+    "line": 112
    }
   },
   "VociG3": {
@@ -21370,7 +21723,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 162
+    "line": 166
    }
   },
   "G3Antidoto": {
@@ -21632,7 +21985,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 173
+    "line": 177
    }
   },
   "G3Madre": {
@@ -21814,7 +22167,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 207
+    "line": 211
    }
   },
   "G3Giornali": {
@@ -22025,7 +22378,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 232
+    "line": 236
    }
   },
   "G3Specchi": {
@@ -22211,7 +22564,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 260
+    "line": 264
    }
   },
   "G3Archivio": {
@@ -22326,7 +22679,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 280
+    "line": 284
    }
   },
   "G3Boccette": {
@@ -22487,7 +22840,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 296
+    "line": 300
    }
   },
   "G3Patto": {
@@ -22615,7 +22968,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 317
+    "line": 321
    }
   },
   "G3Fabbro": {
@@ -22775,7 +23128,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 334
+    "line": 338
    }
   },
   "G3Statua": {
@@ -22952,7 +23305,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 355
+    "line": 359
    }
   },
   "G3FuneraleLomax": {
@@ -23116,7 +23469,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 378
+    "line": 382
    }
   },
   "G3Recita": {
@@ -23257,7 +23610,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 400
+    "line": 404
    }
   },
   "G3Tomba": {
@@ -23444,7 +23797,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 418
+    "line": 422
    }
   },
   "G3Istituto": {
@@ -23626,7 +23979,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 441
+    "line": 445
    }
   },
   "G3Prigioniero": {
@@ -23772,7 +24125,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 466
+    "line": 470
    }
   },
   "G3Banca": {
@@ -23927,7 +24280,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 486
+    "line": 490
    }
   },
   "G3Nell": {
@@ -24108,7 +24461,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 506
+    "line": 510
    }
   },
   "G3Municipio": {
@@ -24307,7 +24660,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 528
+    "line": 532
    }
   },
   "G3Emporio": {
@@ -24529,7 +24882,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 554
+    "line": 558
    }
   },
   "G3Lomax": {
@@ -24613,7 +24966,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 581
+    "line": 585
    }
   },
   "G3DoseOfferta": {
@@ -24668,7 +25021,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 593
+    "line": 597
    }
   },
   "G3DoseEsito": {
@@ -24872,7 +25225,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 601
+    "line": 605
    }
   },
   "G3DosePresa": {
@@ -24980,7 +25333,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 627
+    "line": 631
    }
   },
   "G3Cronaca1": {
@@ -25154,7 +25507,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 639
+    "line": 643
    }
   },
   "G3R2": {
@@ -25246,18 +25599,6 @@
      "var": "hub",
      "value": {
       "lit": "G3R2"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociG3"
      }
     },
     {
@@ -25366,9 +25707,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evStatua"
+         "op": "not",
+         "a": {
+          "var": "evStatua"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -25478,9 +25831,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evFuneraleLomax"
+         "op": "not",
+         "a": {
+          "var": "evFuneraleLomax"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -25528,9 +25893,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evBanca3"
+         "op": "not",
+         "a": {
+          "var": "evBanca3"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -25578,9 +25955,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evNell"
+         "op": "not",
+         "a": {
+          "var": "evNell"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -25652,6 +26041,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociG3"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R1.20",
      "reveal": "0",
@@ -25679,7 +26086,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 657
+    "line": 661
    }
   },
   "G3Cronaca2": {
@@ -25863,7 +26270,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 718
+    "line": 723
    }
   },
   "G3Notte": {
@@ -26101,7 +26508,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 737
+    "line": 742
    }
   },
   "G3R3": {
@@ -26202,25 +26609,25 @@
      }
     },
     {
-     "t": "include",
-     "passage": {
-      "lit": "Traguardi"
-     }
-    },
-    {
-     "t": "include",
-     "passage": {
-      "lit": "VociG3"
-     }
-    },
-    {
      "t": "if",
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evMunicipio"
+         "op": "not",
+         "a": {
+          "var": "evMunicipio"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -26268,9 +26675,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evRecita"
+         "op": "not",
+         "a": {
+          "var": "evRecita"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "b"
+         }
         }
        },
        "body": [
@@ -26318,9 +26737,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evTomba3"
+         "op": "not",
+         "a": {
+          "var": "evTomba3"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -26368,9 +26799,21 @@
      "branches": [
       {
        "cond": {
-        "op": "not",
+        "op": "&&",
         "a": {
-         "var": "evEmporio"
+         "op": "not",
+         "a": {
+          "var": "evEmporio"
+         }
+        },
+        "b": {
+         "op": "!=",
+         "a": {
+          "var": "filone3"
+         },
+         "b": {
+          "lit": "a"
+         }
         }
        },
        "body": [
@@ -26477,6 +26920,24 @@
      ]
     },
     {
+     "t": "block",
+     "style": "hubFixed",
+     "body": [
+      {
+       "t": "include",
+       "passage": {
+        "lit": "Traguardi"
+       }
+      },
+      {
+       "t": "include",
+       "passage": {
+        "lit": "VociG3"
+       }
+      }
+     ]
+    },
+    {
      "t": "link",
      "key": "G1R3.27",
      "reveal": "0",
@@ -26504,7 +26965,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 767
+    "line": 772
    }
   },
   "G3Dose": {
@@ -26622,7 +27083,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 817
+    "line": 823
    }
   },
   "G3UltimaNotte": {
@@ -26845,7 +27306,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 833
+    "line": 839
    }
   },
   "G3VotoAntidoto": {
@@ -26970,7 +27431,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 854
+    "line": 860
    }
   },
   "G3EsitoAntidoto": {
@@ -27046,7 +27507,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 868
+    "line": 874
    }
   },
   "G3VotoConfessione": {
@@ -27197,7 +27658,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 880
+    "line": 886
    }
   },
   "G3EsitoConfessione": {
@@ -27273,7 +27734,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 896
+    "line": 902
    }
   },
   "G3VotoTestamento": {
@@ -27398,7 +27859,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 908
+    "line": 914
    }
   },
   "G3EsitoTestamento": {
@@ -27474,7 +27935,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 922
+    "line": 928
    }
   },
   "ContaIndizi": {
@@ -27742,7 +28203,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 935
+    "line": 941
    }
   },
   "Punteggio": {
@@ -27831,7 +28292,7 @@
    },
    "source": {
     "file": "30-generazione3.story",
-    "line": 958
+    "line": 964
    }
   },
   "SceltaFinale": {
@@ -28018,7 +28479,7 @@
    "fragments": {},
    "source": {
     "file": "30-generazione3.story",
-    "line": 970
+    "line": 976
    }
   },
   "Epilogo": {

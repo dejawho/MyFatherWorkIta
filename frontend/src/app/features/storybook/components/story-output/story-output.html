@@ -73,6 +73,15 @@
             </div>
           </div>
         </section>
+      } @else if (o.style === 'hubFixed') {
+        <!-- What holds all round (milestones, standing rules): one compact box, apart from
+             the round's events; nothing at all once every entry is gone. -->
+        @if (hasContent(o.children)) {
+          <section class="block hubFixed">
+            <header>{{ tr('Always in play') }}</header>
+            <ng-container *ngTemplateOutlet="boxBody; context: { $implicit: o }" />
+          </section>
+        }
       } @else {
         <section class="block" [class]="o.style">
           @if (o.style === 'setup') {

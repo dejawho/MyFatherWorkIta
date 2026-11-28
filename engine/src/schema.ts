@@ -109,7 +109,12 @@ export type BlockList = 'items' | 'steps';
 /** String key for the button that confirms a setup pop-up. */
 export const SETUP_CONTINUE_KEY = 'common.setupContinue';
 
-export type BlockStyle = 'setup' | 'setupEvent' | 'hubTitle' | 'hubDetails' | 'heading';
+/**
+ * `hubTitle`/`hubDetails`: a heading and its details on a location page (one action each);
+ * `hubFixed`: what holds all round on such a page (milestones, standing rules), shown apart from
+ * the round's events in one compact box.
+ */
+export type BlockStyle = 'setup' | 'setupEvent' | 'hubTitle' | 'hubDetails' | 'hubFixed' | 'heading';
 
 export interface IfNode {
   t: 'if';

@@ -53,7 +53,7 @@ interface Line {
 }
 
 const KINDS: Record<string, TextKind> = { '#': 'title', '>': 'narrative', '!': 'instruction', '@': 'command' };
-const BLOCK_STYLES: readonly BlockStyle[] = ['setup', 'setupEvent', 'hubTitle', 'hubDetails', 'heading'];
+const BLOCK_STYLES: readonly BlockStyle[] = ['setup', 'setupEvent', 'hubTitle', 'hubDetails', 'hubFixed', 'heading'];
 const LINK = /\[\[(.+?)\s*(->|=>|~>)\s*(.+?)\]\]/g;
 
 /** The story starts in the first passage of the first file. */

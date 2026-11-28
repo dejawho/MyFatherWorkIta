@@ -3,6 +3,9 @@
 // Testo italiano completo (prima stesura, da rileggere al tavolo).
 
 ::vars
+filone3 = ""
+filone2 = ""
+filone1 = ""
 round = 0
 // L'hub del Round in corso: le pagine dei traguardi ci tornano.
 hub = ""

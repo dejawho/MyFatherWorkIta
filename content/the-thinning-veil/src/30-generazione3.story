@@ -156,15 +156,18 @@
   [[Gli dici che la famiglia non tradisce il Circolo. ~> no]]
   [[Gli dici che ci penserai. ~> forse]]
   fragment si:
+    set filone3 = "a"
     set trucchi = $trucchi + 1
     set fede = $fede - 1
     > Il dottore ti stringe la mano con una forza sorprendente per la sua età, e ti lascia un biglietto da visita con l'indirizzo del suo studio all'University. "Venite quando volete", dice. "Di giorno, possibilmente."
     [[Continua... => G3R1]]
   fragment no:
+    set filone3 = "b"
     set fede = $fede + 1
     > Lukács non si offende. Si rimette il cappello, ti augura una buona giornata e scende la scalinata con passo lento. In fondo, si volta. "Il Circolo", dice, "non ha mai avuto bisogno della vostra fedeltà. Ha bisogno del vostro sangue. Pensateci."
     [[Continua... => G3R1]]
   fragment forse:
+    set filone3 = "b"
     > Il dottore annuisce, come chi è abituato ad aspettare. "Ci ho messo cinquant'anni", dice. "Posso aspettare ancora un poco." Ti lascia il suo biglietto da visita sul tavolo dell'ingresso, sotto il vaso dei fiori.
     [[Continua... => G3R1]]
 
@@ -177,21 +180,21 @@
       ! Aprite la Village Chronicle alla sezione **The Cost of Disease** ({icon:S1_ScenarioIcon}) e andate a **pagina 10**.
       include PreparaFolla
   set hub = "G3R1"
-  include Traguardi
   block hubTitle:
     ! {icon:Storybook} **Il dottor Lukács – University**
   block hubDetails:
     ! Il dottor Lukács raccoglie prove contro il Circolo. Quando un tuo pezzo visita la University, puoi aiutarlo: [[clicca qui. -> G3Lukacs]]
-  block hubTitle:
-    ! {icon:Storybook} **Le pompe funebri – Funeral Home**
-  block hubDetails:
-    ! Quando un tuo pezzo visita la Funeral Home, [[clicca qui. -> G3Pompe]]
-  if !$evArchivio:
+  if $filone3 != "a":
+    block hubTitle:
+      ! {icon:Storybook} **Le pompe funebri – Funeral Home**
+    block hubDetails:
+      ! Quando un tuo pezzo visita la Funeral Home, [[clicca qui. -> G3Pompe]]
+  if !$evArchivio && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il muro della sacrestia – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G3Archivio]]
-  if !$evConto:
+  if !$evConto && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il conto più vecchio – National Bank**
     block hubDetails:
@@ -201,12 +204,12 @@
       ! {icon:Storybook} **Il libretto francese – Public Library**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Public Library [[clicca qui. -> G3Margini]]
-  if !$evCilindro:
+  if !$evCilindro && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il cilindro di cera – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G3Cilindro]]
-  if !$evCensimento:
+  if !$evCensimento && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il censimento – Town Hall**
     block hubDetails:
@@ -215,6 +218,8 @@
     ! **Evento del primo Round**
   block hubDetails:
     > In piazza aprono negozi nuovi, tutti nello stesso mese, tutti pagati in contanti.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G3R1" next="G3Facciate"
@@ -437,7 +442,6 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       set _SetupImage = "VillageChronicleCover"
       ! Andate a **pagina 11** della Village Chronicle, sezione **The Cost of Disease** ({icon:S1_ScenarioIcon}). Le Suspicious Building restano accanto alla Chronicle.
   set hub = "G3R2"
-  include Traguardi
   if $apparato >= 2:
     block hubTitle:
       ! {icon:Storybook} **Il Telegrafo – Perform Experiment**
@@ -453,17 +457,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **Il vecchio fabbro – Hospital**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo allo Hospital [[clicca qui. -> G3Confessione]]
-  if !$evFosforo:
+  if !$evFosforo && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il registro dei veleni – Chemist**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Chemist [[clicca qui. -> G3Fosforo]]
-  if !$evCorrente:
+  if !$evCorrente && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **La centrale – Factory**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Factory [[clicca qui. -> G3Corrente]]
-  if !$evOfferta:
+  if !$evOfferta && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **L'offerta del Circolo – National Bank**
     block hubDetails:
@@ -477,6 +481,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
     ! **Evento del secondo Round**
   block hubDetails:
     > Le facciate del Circolo resisteranno agli sguardi degli eredi?
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G3R2" next="G3Conteggio"
@@ -691,33 +697,32 @@ poi: Girate le Suspicious Building smascherate, poi continuate con lo Storybook.
         ! Aprite la Village Chronicle alla sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}) e andate a **pagina 20**.
       ! Le Suspicious Building restano accanto alla Chronicle.
   set hub = "G3R3"
-  include Traguardi
   if $apparato >= 2 && $apparato < 3:
     block hubTitle:
       ! {icon:Storybook} **Il Telegrafo – Perform Experiment**
     block hubDetails:
       ! Quando completi un Esperimento **C**, puoi rinunciare ai suoi VP per finire il Telegrafo: [[clicca qui. -> G3Telegrafo]]
-  if !$evTomba:
+  if !$evTomba && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **La prima tomba – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G3Tomba]]
-  if !$evInviti:
+  if !$evInviti && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Gli inviti – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G3Inviti]]
-  if !$evCampane:
+  if !$evCampane && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Le campane d'argento – Foundry**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Foundry [[clicca qui. -> G3Campane]]
-  if !$evVigilia:
+  if !$evVigilia && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **La vigilia – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G3Vigilia]]
-  if !$evVisitatori:
+  if !$evVisitatori && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il libro dei visitatori – Library**
     block hubDetails:
@@ -726,6 +731,8 @@ poi: Girate le Suspicious Building smascherate, poi continuate con lo Storybook.
     ! **La Grande Seduta**
   block hubDetails:
     > Alla fine di questa Generazione, tutta la città si siederà intorno allo stesso tavolo.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla Fine della Generazione per continuare... ~> 0]]
   fragment 0:
     ui endOfRound progress="G3R3" next="G3GrandeSeduta"

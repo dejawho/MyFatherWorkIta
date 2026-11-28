@@ -2,6 +2,9 @@
 // Design: docs/custom/the-thinning-veil/design.it.md.
 
 ::vars
+filone3 = ""
+filone2 = ""
+filone1 = ""
 round = 0
 // L'hub del Round in corso: le pagine dei traguardi ci tornano.
 hub = ""

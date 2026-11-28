@@ -129,10 +129,12 @@
   [[Di scrivere nel diario quello che ognuno ha sentito. ~> scrivi]]
   [[Di non parlarne mai più. ~> taci]]
   fragment scrivi:
+    set filone2 = "a"
     set velo = $velo + 1
     > Il diario passa di mano in mano, sul tavolo della colazione, tra le briciole. Ognuno scrive qualche riga, e copre con la mano quello che ha scritto finché non passa il quaderno al vicino. Alla fine, sulla pagina, ci sono più calligrafie di quante persone siedano a tavola.
     [[Continua... => G2R1]]
   fragment taci:
+    set filone2 = "b"
     set velo = $velo - 1
     > La proposta passa senza bisogno di votare. Da quel giorno, alla tenuta, dei morti non si parla a tavola, come non si parla di soldi o di malattie. Ma la sera, nei corridoi, ognuno cammina un po' più vicino al muro, come per sentire meglio.
     [[Continua... => G2R1]]
@@ -149,7 +151,6 @@
         ! Aprite la Village Chronicle alla sezione **The Cost of Disease** ({icon:S1_ScenarioIcon}) e andate a **pagina 4**.
       include PreparaFolla
   set hub = "G2R1"
-  include Traguardi
   if $madame == "ospite":
     block hubTitle:
       ! {icon:Storybook} **Il Tempio del Circolo – Construction Site**
@@ -165,7 +166,7 @@
       ! {icon:Storybook} **Lavori ai muri – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G2Muri]]
-  if !$evTubo2:
+  if !$evTubo2 && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **La tomba del nonno – Cemetery**
     block hubDetails:
@@ -175,12 +176,12 @@
       ! {icon:Storybook} **Il filo del telegrafo – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G2Filo]]
-  if !$evStagno2:
+  if !$evStagno2 && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Lo stagno prosciugato – Park**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Park [[clicca qui. -> G2Stagno2]]
-  if !$evFondamenta:
+  if !$evFondamenta && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Le fondamenta – Builder's Office**
     block hubDetails:
@@ -189,6 +190,8 @@
     ! **Evento del primo Round**
   block hubDetails:
     > Nel secondo volume del diario, tra una ricetta e un conto del maniscalco, c'è il disegno di una macchina per parlare con i morti.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G2R1" next="G2Telegrafo"
@@ -458,7 +461,6 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       else:
         ! Aprite la Village Chronicle alla sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}) e andate a **pagina 6**. Rimettete le Presenze sui Luoghi con lo stesso nome; quelle senza Luogo tornano nella scatola.
   set hub = "G2R2"
-  include Traguardi
   if $fede >= 0:
     block hubTitle:
       ! {icon:Storybook} **Le sedute private – Pub**
@@ -469,12 +471,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **I posseduti – Asylum Program**
     block hubDetails:
       ! Padre Anzelm cura i "posseduti" nell'Asylum Program. Quando un tuo pezzo lo visita, [[clicca qui. -> G2Asilo]]
-  if !$evGioco:
+  if !$evGioco && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il compagno di giochi – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G2Gioco]]
-  if !$evFotografo:
+  if !$evFotografo && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il fotografo degli spiriti – Fortune Teller**
     block hubDetails:
@@ -484,12 +486,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **Il chierichetto – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G2Chierichetto]]
-  if !$evCoprifuoco:
+  if !$evCoprifuoco && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il coprifuoco – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G2Coprifuoco]]
-  if !$evCasa:
+  if !$evCasa && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **La casa nuova – Builder's Office**
     block hubDetails:
@@ -498,6 +500,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
     ! **Evento del secondo Round**
   block hubDetails:
     > Nella nebbia il velo è sottile come carta bagnata. Qualcuno vuole approfittarne.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G2R2" next="G2GrandeSeduta"
@@ -828,7 +832,6 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       else:
         ! Aprite la Village Chronicle alla sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}) e andate a **pagina 7**. Rimettete le Presenze sui Luoghi con lo stesso nome.
   set hub = "G2R3"
-  include Traguardi
   if $fede >= 0:
     block hubTitle:
       ! {icon:Storybook} **Le sedute private – Pub e Seedy Pub**
@@ -843,27 +846,27 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
     ! {icon:Storybook} **Il Telegrafo – Perform Experiment**
   block hubDetails:
     ! Quando completi un Esperimento **Engineering**, puoi rinunciare ai suoi VP per lavorare al Telegrafo: [[clicca qui. -> G2Contributo]]
-  if !$evMulino:
+  if !$evMulino && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il mulino – Builder's Office**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Builder's Office [[clicca qui. -> G2Mulino]]
-  if !$evFossa:
+  if !$evFossa && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **La fossa del parroco – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G2Fossa]]
-  if !$evMedico:
+  if !$evMedico && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il medico condotto – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G2Medico]]
-  if !$evBecchini:
+  if !$evBecchini && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Lo sciopero dei becchini – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G2Becchini]]
-  if !$evMano:
+  if !$evMano && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **La mano – Fortune Teller**
     block hubDetails:
@@ -872,6 +875,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
     ! **Fine della Generazione**
   block hubDetails:
     > Il Sindaco Bódi, figlio di quello che sedeva al consiglio nel 1856, è malato, e cerca un erede politico.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla Fine della Generazione per continuare... ~> 0]]
   fragment 0:
     ui endOfRound progress="G2R3" next="G2Fine"

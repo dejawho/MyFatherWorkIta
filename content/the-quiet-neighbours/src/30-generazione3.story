@@ -14,6 +14,10 @@
   > Gli eredi della tenuta sono tornati anche loro. Domani passerò a visitarli, uno per uno, e firmerò per ciascuno un certificato di buona salute. Il consiglio lo chiede per tutti i reduci. Io lo firmerò solo dopo aver misurato.
   [[Clicca per continuare... ~> 0]]
   fragment 0:
+    if $fokke == "svegliato":
+      set filone3 = "a"
+    else:
+      set filone3 = "b"
     set scudoUsato = false
     block setupEvent next=G3R1:
       include AzzeraTraguardi
@@ -37,14 +41,12 @@
       ! Mettete un token {icon:S3_ParadoxToken} sul **Park** e uno sul **General Store**.
       ! Il **Technician** di questa pagina usa i token **Circuitry**, **Gasoline** e **Vitamin**: prendeteli dalla Scatola di **A Time of War** e metteteli accanto al tabellone.
   set hub = "G3R1"
-  include VociComuni
-  include VociRonda
   if !$evFesta:
     block hubTitle:
       ! {icon:Storybook} **La festa del ritorno – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G3Festa]]
-  if !$evBram:
+  if !$evBram && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il sindaco Bram Wessel – Credit Union**
     block hubDetails:
@@ -59,17 +61,17 @@
       ! {icon:Storybook} **La dottoressa – University**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla University [[clicca qui. -> G3Wil]]
-  if !$evMonumento:
+  if !$evMonumento && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **I nomi sul monumento – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G3Monumento]]
-  if !$evNozze:
+  if !$evNozze && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il matrimonio del reduce – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G3Nozze]]
-  if !$evTecnico:
+  if !$evTecnico && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **La luce elettrica – Technician**
     block hubDetails:
@@ -82,6 +84,9 @@
       > La famiglia della tenuta siede in prima fila, al posto d'onore che il consiglio le assegnò anni fa, con la medaglia d'argento appuntata sul petto. Dietro, trecento persone vi guardano la nuca.
     elif $consiglio == "rifiutato":
       > Per la famiglia della tenuta non è previsto un posto. Restate in piedi, in fondo alla piazza, accanto a Trijntje Kalf e alla maestra Borg. Nessuno vi chiede di andarvene.
+  block hubFixed:
+    include VociComuni
+    include VociRonda
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra
@@ -357,14 +362,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       set _SetupImage = "S3_ParadoxToken"
       ! Mettete un token {icon:S3_ParadoxToken} sul **Farmer's Market**.
   set hub = "G3R2"
-  include VociComuni
-  include VociRonda
-  if !$evGiornali:
+  if !$evGiornali && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il giornale liberale – The Morning Liberal**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Morning Liberal [[clicca qui. -> G3Giornali]]
-  if !$evReport:
+  if !$evReport && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il giornale conservatore – Conservative Report**
     block hubDetails:
@@ -374,22 +377,22 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **Gli stivali alti – General Store**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al General Store [[clicca qui. -> G3PietraChi]]
-  if !$evHendrik:
+  if !$evHendrik && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il reduce che non dorme – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G3Hendrik]]
-  if !$evNeeltje:
+  if !$evNeeltje && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il diario dei sogni – Library**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Library [[clicca qui. -> G3Neeltje]]
-  if !$evPastore3:
+  if !$evPastore3 && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il nuovo pastore – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G3Pastore]]
-  if !$evMostra:
+  if !$evMostra && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **La mostra della città – Traveling Caravan**
     block hubDetails:
@@ -398,6 +401,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
     ! **Evento del secondo Round**
   block hubDetails:
     > I giornali parlano della Macchina. Qualcuno, in paese, ha visto la luce sulla torre, l'11 novembre, a un anno esatto dall'armistizio, e ne ha scritto. Il Morning Liberal la chiama "il faro della scienza"; il Conservative Report "una provocazione". Nessuno dei due giornali nomina la torbiera.
+  block hubFixed:
+    include VociComuni
+    include VociRonda
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra
@@ -586,8 +592,6 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       set _SetupImage = "S3_ParadoxToken"
       ! Mettete un token {icon:S3_ParadoxToken} sul **Cemetery**.
   set hub = "G3R3"
-  include VociComuni
-  include VociRonda
   block hubTitle:
     ! {icon:S3_WeaponToken} **Il test del medico**
   block hubDetails:
@@ -597,22 +601,22 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       ! {icon:Storybook} **La tomba aperta – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G3Coprifuoco]]
-  if !$evUltimi:
+  if !$evUltimi && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **La nota stonata – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G3Ultimi]]
-  if !$evEmporio:
+  if !$evEmporio && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **L'ultima cassa d'acqua – General Store**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al General Store [[clicca qui. -> G3Emporio]]
-  if !$evMercato:
+  if !$evMercato && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il banco vuoto – Farmer's Market**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Farmer's Market [[clicca qui. -> G3Mercato]]
-  if !$evCarovana3:
+  if !$evCarovana3 && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **L'ultimo venditore – Traveling Caravan**
     block hubDetails:
@@ -625,6 +629,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       > Dopo il test di Wil Maas, la voce ha fatto il giro del paese in un'ora. Nessuno, però, ne parla. Alla tenuta, la mattina, il lattaio lascia una bottiglia in più.
     if $segreto == "detto":
       > Dopo l'articolo del Morning Liberal, sotto la torre si radunano ogni sera i curiosi, e ogni sera di più. Guardano in su, in silenzio, e aspettano la luce.
+  block hubFixed:
+    include VociComuni
+    include VociRonda
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra

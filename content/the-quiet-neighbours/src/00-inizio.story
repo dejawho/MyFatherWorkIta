@@ -3,6 +3,9 @@
 // Testo italiano completo, rivisto per coerenza.
 
 ::vars
+filone3 = ""
+filone2 = ""
+filone1 = ""
 round = 0
 // L'hub del Round in corso: le pagine comuni ci tornano.
 hub = ""

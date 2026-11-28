@@ -67,11 +67,13 @@
   [[Lo fate entrare e accettate il dono. ~> entra]]
   [[Ringraziate e lo rimandate a casa. ~> via]]
   fragment entra:
+    set filone1 = "a"
     set fiducia = $fiducia + 1
     > Fokke entra, si siede in cucina e accetta un bicchiere d'acqua, non di gin. Parla del signore con affetto, del tempo, della torba. Quando la cuoca accende il fuoco con i suoi mattoni, la fiamma è bassa e silenziosa e la stanza si scalda in pochi minuti. Fokke non si avvicina mai al camino. Si tiene le mani in grembo, e se ne va ringraziando tre volte.
     block setupEvent next=G1R1:
       ! Ogni giocatore guadagna $1: la torba di Fokke vi fa risparmiare legna per tutto l'inverno.
   fragment via:
+    set filone1 = "b"
     set fiducia = $fiducia - 1
     > Lo ringraziate dal cancello e gli dite che non serve. Fokke non insiste, non si offende. Annuisce, gira la carriola e se ne va per l'argine, piano. Dopo cento passi si ferma, si volta e resta a guardare la torre per un lungo momento, come si guarda una casa dove si è vissuti da bambini.
     block setupEvent next=G1R1:
@@ -88,13 +90,12 @@
       set _SetupImage = "S3_WeaponToken"
       ! Prendete dalla Scatola di **A Time of War** i **Weapon token** {icon:S3_WeaponToken} e metteteli accanto al tabellone: in questo scenario sono le **Prove**. Le Prove non valgono punti a fine partita.
   set hub = "G1R1"
-  include VociComuni
-  if !$evFokke:
+  if !$evFokke && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **La torba di Fokke – Farmer's Market**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Farmer's Market [[clicca qui. -> G1Fokke]]
-  if !$evCane:
+  if !$evCane && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il cane del torbaio – Park**
     block hubDetails:
@@ -104,22 +105,22 @@
       ! {icon:Storybook} **La levatrice – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G1Levatrice]]
-  if !$evTorre:
+  if !$evTorre && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **La serratura fusa – Builder's Office**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Builder's Office [[clicca qui. -> G1Torre]]
-  if !$evTomba:
+  if !$evTomba && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **La tomba del padre – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G1Tomba]]
-  if !$evWessel1:
+  if !$evWessel1 && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il sindaco con la gotta – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G1Wessel]]
-  if !$evCarovana:
+  if !$evCarovana && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **L'acqua della stella – Traveling Caravan**
     block hubDetails:
@@ -128,6 +129,8 @@
     ! **Evento del primo Round**
   block hubDetails:
     > Al mercato non si parla d'altro che delle due luci. Il mugnaio giura che erano fuochi fatui, il maestro che era una stella cadente, la vedova Brink che era il diavolo venuto a prendersi il signore della tenuta e che, non trovandolo pronto, ha aspettato quattro mesi.
+  block hubFixed:
+    include VociComuni
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra
@@ -316,18 +319,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       set _SetupImage = "S3_ParadoxToken"
       ! Prendete dalla Scatola di **A Time of War** i **Paradox token** {icon:S3_ParadoxToken}: in questo scenario sono **l'acqua scura** della torbiera. Mettetene uno sul **Park**.
   set hub = "G1R2"
-  include VociComuni
-  if !$evMani:
+  if !$evMani && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Le temperature – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G1Mani]]
-  if !$evPozzo:
+  if !$evPozzo && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il canale – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G1Pozzo]]
-  if !$evPastore:
+  if !$evPastore && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **La predica – Church**
     block hubDetails:
@@ -337,12 +339,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **Il fabbro che non sbaglia – Blacksmith**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Blacksmith [[clicca qui. -> G1Fabbro]]
-  if !$evFosse:
+  if !$evFosse && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Le fosse piene – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G1Fosse]]
-  if !$evMugnaio:
+  if !$evMugnaio && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **La moglie del mugnaio – Traveling Caravan**
     block hubDetails:
@@ -355,6 +357,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       > Alla tenuta, Bruin, il cane di Fokke, ha preso l'abitudine di sedersi davanti al cancello ogni volta che passa un corteo nuziale, e di ringhiare, piano, a uno solo dei due sposi. Mai a tutti e due.
     if $pietra == "famiglia":
       > Alla tenuta, intanto, la pietra di {$pietraNome} scalda la cassetta di feltro, e nel laboratorio le caraffe d'acqua si svuotano ogni notte.
+  block hubFixed:
+    include VociComuni
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra
@@ -503,18 +507,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       set _SetupImage = "S3_ParadoxToken"
       ! Mettete un token {icon:S3_ParadoxToken} sul **Farmer's Apprentice**.
   set hub = "G1R3"
-  include VociComuni
-  if !$evBanca:
+  if !$evBanca && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il professore del museo – Bank**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Bank [[clicca qui. -> G1Banca]]
-  if !$evLibri:
+  if !$evLibri && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **I libri del pastore – Church Library**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church Library [[clicca qui. -> G1Libri]]
-  if !$evSindaco:
+  if !$evSindaco && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il sindaco guarito – Town Hall**
     block hubDetails:
@@ -524,17 +527,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       ! {icon:Storybook} **Il conto della fonderia – Foundry**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Foundry [[clicca qui. -> G1Fonderia]]
-  if !$evApprendista:
+  if !$evApprendista && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il ragazzo dei Brink – Farmer's Apprentice**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Farmer's Apprentice [[clicca qui. -> G1Apprendista]]
-  if !$evBagno:
+  if !$evBagno && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il bagno di Pasqua – Park**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Park [[clicca qui. -> G1BagnoChi]]
-  if !$evLambert:
+  if !$evLambert && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **La torre pericolante – Builder's Office**
     block hubDetails:
@@ -547,6 +550,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       > Il mulino, senza Harm Visser, macina meglio di prima. Grietje lo manda avanti da sola, e non sbaglia mai il peso di un sacco.
     elif $mugnaio == "rimasto":
       > Al mulino Harm Visser e sua moglie Grietje cantano insieme, mentre lavorano, a due voci. Perfettamente intonati.
+  block hubFixed:
+    include VociComuni
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra

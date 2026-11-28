@@ -77,13 +77,22 @@ export class StoryOutput {
     return result;
   }
 
-  /** Whether the item follows a location's action panels (line breaks aside). */
+  /**
+   * Whether the item follows a location's action panels (line breaks aside), or the compact box
+   * of what holds all round that closes them.
+   */
   protected afterPanels(list: (Out | Panel)[], i: number): boolean {
     for (let k = i - 1; k >= 0; k--) {
-      if (list[k]!.t === 'br') continue;
-      return list[k]!.t === 'panel';
+      const o = list[k]!;
+      if (o.t === 'br') continue;
+      return o.t === 'panel' || (o.t === 'block' && o.style === 'hubFixed');
     }
     return false;
+  }
+
+  /** Whether a box holds anything but line breaks. */
+  protected hasContent(out: Out[]): boolean {
+    return out.some((o) => o.t !== 'br');
   }
 
   /** Line breaks at the start or end of a block only add empty space. */

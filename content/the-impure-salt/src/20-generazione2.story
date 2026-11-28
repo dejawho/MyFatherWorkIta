@@ -78,11 +78,13 @@
   [[Vendete la terra lungo il vicolo. ~> vendi]]
   [[Rifiutate. ~> rifiuta]]
   fragment vendi:
+    set filone2 = "a"
     set sospetto = $sospetto - 1
     > Firmate in fretta, e la compagnia paga in fretta. Un mese dopo gli operai abbattono il muro di cinta e posano i binari a dieci metri dal vicolo. Di notte, adesso, passano i treni merci, e nessuno sente più niente: né passi, né risate.
     block setupEvent next=G2R1:
       ! Ogni giocatore guadagna $2.
   fragment rifiuta:
+    set filone2 = "b"
     > Rifiutate. Il signore con i baffi cerati se ne va scuotendo la testa, e la linea fa una curva larga intorno alla tenuta, che sulle mappe della compagnia viene segnata in grigio, come le paludi. In città dicono che la famiglia abbia qualcosa da nascondere, dietro quel muro. Non hanno tutti i torti.
     block setupEvent next=G2R1:
       ! Ogni giocatore guadagna 1VP.
@@ -96,8 +98,6 @@
       ! Aprite la Village Chronicle alla sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}) e andate a **pagina 8**.
       include PreparaFolla
   set hub = "G2R1"
-  include Traguardi
-  include VociSale
   if !$evAda:
     block hubTitle:
       ! {icon:Storybook} **La nipote dell'Ispettore – Jail**
@@ -108,17 +108,17 @@
       ! {icon:Storybook} **Il conto del vecchio – Bank**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Bank [[clicca qui. -> G2Banca]]
-  if !$evElezioni:
+  if !$evElezioni && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Le elezioni – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G2Elezioni]]
-  if !$evLapide2 && $lapide != "":
+  if !$evLapide2 && $lapide != "" && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **La tomba del nonno – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G2Lapide]]
-  if !$evSindacato:
+  if !$evSindacato && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Lo sciopero – Laborer's Union**
     block hubDetails:
@@ -131,6 +131,9 @@
     ! **Evento del primo Round**
   block hubDetails:
     > Gli assegni di Umber ricompaiono nelle botteghe, firmati con i vostri nomi. Nessuno, in famiglia, ammette di aver bevuto il sale.
+  block hubFixed:
+    include Traguardi
+    include VociSale
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G2R1" next="G2BigliettoA"
@@ -347,19 +350,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       set _SetupImage = "VillageChronicleCover"
       ! Andate a **pagina 19** della Village Chronicle, sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}).
   set hub = "G2R2"
-  include Traguardi
-  include VociSale
-  if !$evFesta:
+  if !$evFesta && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **La festa di Lady Carew – Town Hall**
     block hubDetails:
       ! La festa per il nuovo padiglione si tiene nel salone del municipio. Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G2Festa]]
-  if !$evTeatro:
+  if !$evTeatro && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il dottore e il suo doppio – Traveling Caravan**
     block hubDetails:
       ! Una compagnia di attori ha montato il tendone accanto alla carovana. Il primo giocatore che manda un suo pezzo alla Traveling Caravan [[clicca qui. -> G2Teatro]]
-  if !$evBecchino:
+  if !$evBecchino && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Una fossa già pagata – Cemetery**
     block hubDetails:
@@ -369,7 +370,7 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **La chiave che tira – nella Tenuta**
     block hubDetails:
       ! La chiave dell'apprendista è ancora in famiglia, in un cassetto. Quando il tuo Scienziato fa un'azione nella Tenuta, puoi prenderla: [[clicca qui. -> G2Chiave]]
-  if !$evPadiglione:
+  if !$evPadiglione && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il nuovo padiglione – Builder's Office**
     block hubDetails:
@@ -383,6 +384,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
     ! **Evento del secondo Round**
   block hubDetails:
     > Lady Carew, con i capelli bianchi e la voce di sempre, dà una festa per il nuovo padiglione del manicomio. Tutta la città è invitata, anche la famiglia della tenuta: soprattutto la famiglia della tenuta.
+  block hubFixed:
+    include Traguardi
+    include VociSale
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G2R2" next="G2Carew"
@@ -570,8 +574,6 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       else:
         ! Andate a **pagina 21** della Village Chronicle, sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}): il coprifuoco.
   set hub = "G2R3"
-  include Traguardi
-  include VociSale
   if !$evEzra:
     block hubTitle:
       ! {icon:Storybook} **Il notaio giovane – Cemetery**
@@ -582,17 +584,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       ! {icon:Storybook} **Il vecchio farmacista – General Store**
     block hubDetails:
       ! Lomax ha chiuso la farmacia, ma vende ancora i suoi sali al banco del General Store. Il primo giocatore che ci manda un suo pezzo [[clicca qui. -> G2Lomax]]
-  if !$evRicatto:
+  if !$evRicatto && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Una lettera anonima – Bank**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Bank [[clicca qui. -> G2Ricatto]]
-  if !$evBastone:
+  if !$evBastone && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **L'impugnatura d'argento – Foundry**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Foundry [[clicca qui. -> G2Bastone]]
-  if !$evChiesa:
+  if !$evChiesa && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il confessionale – Church**
     block hubDetails:
@@ -601,6 +603,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
     ! **Fine della Generazione**
   block hubDetails:
     > Natale è passato da un pezzo, e il colpevole non c'è. Ada Haskett ha smesso di cercare per strada: adesso cerca alla tenuta.
+  block hubFixed:
+    include Traguardi
+    include VociSale
   [[Clicca qui alla Fine della Generazione per continuare... ~> 0]]
   fragment 0:
     ui endOfRound progress="G2R3" next="G2Accusa"

@@ -267,6 +267,28 @@
   line-height: 1.55;
 }
 
+/* What holds all round: one compact box, its entries as plain rows apart from the events. */
+.block.hubFixed {
+  padding: 0.3rem 0.8rem 0.35rem;
+  border: 1px dashed var(--color-rule);
+  border-radius: 0.5rem;
+  font-size: 0.88em;
+}
+
+.hubFixed .panel {
+  margin: 0;
+  padding: 0.35rem 1.8rem 0.35rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.hubFixed .panel-title {
+  font-size: 1rem;
+}
+
 /* The label of the link the panel stands for ("click here to …"): the action, in its colour. */
 .panel-link {
   font-weight: 600;

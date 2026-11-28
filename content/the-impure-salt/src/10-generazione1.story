@@ -73,15 +73,18 @@
   [[Lo riaprite e ci lavorate. ~> lavora]]
   [[Vendete gli strumenti più preziosi. ~> vendi]]
   fragment chiudi:
+    set filone1 = "a"
     set sospetto = $sospetto - 1
     > Chiudete la porta a doppia mandata e appendete la chiave in cucina, dove tutti possano vederla. Il villaggio lo viene a sapere, come viene a sapere tutto, e lo approva: una famiglia che chiude il laboratorio del padre è una famiglia che vuole stare tranquilla.
     block setupEvent next=G1R1:
       ! Non succede niente.
   fragment lavora:
+    set filone1 = "b"
     > Spalancate le finestre, lavate gli alambicchi, riaccendete i fornelli. Nei cassetti trovate reagenti di ogni genere, ben conservati, etichettati con cura. Il padre comprava all'ingrosso: ce n'è per anni.
     block setupEvent next=G1R1:
       ! Ogni giocatore guadagna 1 {icon:Chemical_Icon}.
   fragment vendi:
+    set filone1 = "a"
     set sospetto = $sospetto + 1
     > Un rigattiere della città viene con un carro e se ne va con il microscopio d'ottone, la bilancia di precisione e due casse di vetreria. Paga bene, e in contanti. Il carro attraversa tutto il villaggio, e tutti vedono gli strumenti del vecchio ballare sotto il telo.
     block setupEvent next=G1R1:
@@ -96,23 +99,22 @@
       ! Aprite la Village Chronicle alla sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}) e andate a **pagina 4**.
       include PreparaFolla
   set hub = "G1R1"
-  include Traguardi
   if !$evCantiere:
     block hubTitle:
       ! {icon:Storybook} **Il manicomio di Lady Carew – Builder's Office**
     block hubDetails:
       ! L'impresa che costruisce il manicomio ha l'ufficio al Builder's Office. Il primo giocatore che ci manda un suo pezzo [[clicca qui. -> G1Cantiere]]
-  if !$evTomba:
+  if !$evTomba && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **I fiori sulla tomba – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G1Tomba]]
-  if !$evMuratori:
+  if !$evMuratori && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **I muratori del manicomio – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G1Muratori]]
-  if !$evParco:
+  if !$evParco && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il bambino con l'assegno – Park**
     block hubDetails:
@@ -125,6 +127,8 @@
     ! **Evento del primo Round**
   block hubDetails:
     > Al mercato si parla solo del funerale, e dell'uomo con il cappotto nero che rideva in fondo al cimitero. Il fornaio giura che era il diavolo; il sagrestano, che era un creditore.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G1R1" next="G1Sale"
@@ -476,8 +480,6 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       set _SetupImage = "VillageChronicleCover"
       ! Andate a **pagina 5** della Village Chronicle, sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}).
   set hub = "G1R2"
-  include Traguardi
-  include VociSale
   if !$evHaskett:
     block hubTitle:
       ! {icon:Storybook} **L'interrogatorio – Town Hall**
@@ -488,12 +490,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **Il banco del farmacista – Farmer's Bazaar**
     block hubDetails:
       ! Il giovedì il farmacista Lomax tiene un banco al mercato. Il primo giocatore che manda un suo pezzo al Farmer's Bazaar [[clicca qui. -> G1Lomax]]
-  if !$evDuello:
+  if !$evDuello && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Una sfida all'alba – Park**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Park [[clicca qui. -> G1Duello]]
-  if !$evParroco:
+  if !$evParroco && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il parroco – Church**
     block hubDetails:
@@ -511,6 +513,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
     ! **Evento del secondo Round**
   block hubDetails:
     > L'Ispettore Nell Haskett, la prima donna con quel grado in tutta la contea, ha aperto un fascicolo sugli assegni di Umber. Gira per le botteghe con un taccuino nero e una matita sempre appuntita, e scrive tutto: anche quello che non le dite.
+  block hubFixed:
+    include Traguardi
+    include VociSale
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G1R2" next="G1Manicomio"
@@ -680,10 +685,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       else:
         ! Aprite la Village Chronicle alla sezione **A Time of War** ({icon:S3_ScenarioIcon}) e andate a **pagina 21**.
   set hub = "G1R3"
-  include Traguardi
-  include VociSale
   if $internato:
-    if !$evAsilo:
+    if !$evAsilo && $filone1 != "b":
       block hubTitle:
         ! {icon:Storybook} **Il reparto dei signori – Asylum Program**
       block hubDetails:
@@ -702,12 +705,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       ! {icon:Storybook} **La chiromante – Traveling Caravan**
     block hubDetails:
       ! La chiromante è partita con la carovana, ma torna in paese con lei. Quando un tuo pezzo visita la Traveling Caravan, puoi pagare $1 e farti leggere la mano: [[clicca qui. -> G1Chiromante]]
-  if !$evNozze:
+  if !$evNozze && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Le nozze – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G1Nozze]]
-  if !$evRonda:
+  if !$evRonda && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **La ronda – Town Hall**
     block hubDetails:
@@ -721,6 +724,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
     ! **Fine della Generazione**
   block hubDetails:
     > L'Ispettore Haskett ha fatto venire dalla capitale un perito calligrafo, un ometto con gli occhiali spessi e una valigia piena di lenti. Ha chiesto alla famiglia una lettera di ciascuno, e di poter vedere il diario del padre, alla tenuta, davanti al notaio.
+  block hubFixed:
+    include Traguardi
+    include VociSale
   [[Clicca qui alla Fine della Generazione per continuare... ~> 0]]
   fragment 0:
     ui endOfRound progress="G1R3" next="G1Perizia"

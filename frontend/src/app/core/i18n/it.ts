@@ -27,6 +27,7 @@ export const IT: Record<string, string> = {
   Cancel: 'Annulla',
   Delete: 'Elimina',
   Done: 'Fatto',
+  'Always in play': 'Sempre in gioco',
   Continue: 'Continua',
   Install: 'Installa',
   'an unofficial companion app': "un'app di supporto non ufficiale",

@@ -90,17 +90,20 @@
   [[Lo appendete all'ingresso, dove si vede. ~> appendi]]
   [[Lo date alla compagnia di teatro. ~> teatro]]
   fragment brucia:
+    set filone3 = "a"
     set cappotto = "bruciato"
     set sospetto = $sospetto - 1
     > Il cappotto brucia male, con un fumo nero e grasso che sa di tabacco e di acido. I vicini, dalle finestre, vedono il falò e se lo raccontano per giorni: la famiglia della tenuta brucia le prove.
     block setupEvent next=G3R1:
       ! Non succede niente.
   fragment appendi:
+    set filone3 = "b"
     set cappotto = "appeso"
     > Lo appendete all'attaccapanni dell'ingresso, accanto ai vostri. I visitatori lo notano subito, e nessuno osa chiedere. Qualche mattina vi sembra che sia stato spostato di un gancio. Qualche mattina ha le maniche bagnate.
     block setupEvent next=G3R1:
       ! Ogni giocatore guadagna 1 {icon:Creepy_Icon}.
   fragment teatro:
+    set filone3 = "b"
     set cappotto = "teatro"
     > La compagnia che recita *Il dottore e il suo doppio* lo accetta con entusiasmo: è il costume perfetto. Da quella sera l'attore che fa Umber lo porta in scena, e giura che ci si sente bene dentro. Troppo bene.
     block setupEvent next=G3R1:
@@ -115,24 +118,22 @@
       ! Aprite la Village Chronicle alla sezione **A Time of War** ({icon:S3_ScenarioIcon}) e andate a **pagina 19**.
       include PreparaFolla
   set hub = "G3R1"
-  include Traguardi
-  include VociG3
   if !$evMadre:
     block hubTitle:
       ! {icon:Storybook} **La donna in nero – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G3Madre]]
-  if !$evArchivio:
+  if !$evArchivio && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **L'archivio Pell – Library**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Library [[clicca qui. -> G3Archivio]]
-  if !$evBoccette3 && $boccette == "tenute":
+  if !$evBoccette3 && $boccette == "tenute" && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Le boccette vuote – nella Tenuta**
     block hubDetails:
       ! Le sei boccette vuote del bisnonno sono ancora nel laboratorio. Quando il tuo Scienziato fa un'azione nella Tenuta, [[clicca qui. -> G3Boccette]]
-  if !$evFabbro:
+  if !$evFabbro && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il vecchio fabbro – Blacksmith**
     block hubDetails:
@@ -150,6 +151,9 @@
     ! **Evento del primo Round**
   block hubDetails:
     > I due giornali della città si contendono Umber. Per quello liberale è un ricco che si diverte a spese dei poveri; per quello conservatore, un povero che si veste da ricco. Tutti e due mandano un cronista alla tenuta, ogni mattina.
+  block hubFixed:
+    include Traguardi
+    include VociG3
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G3R1" next="G3Lomax"
@@ -665,8 +669,6 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       else:
         ! Aprite la Village Chronicle alla sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}) e andate a **pagina 20**.
   set hub = "G3R2"
-  include Traguardi
-  include VociG3
   if !$evIstituto:
     if $arrestato:
       block hubTitle:
@@ -678,7 +680,7 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
         ! {icon:Storybook} **L'offerta dei professori – Memorial Institute**
       block hubDetails:
         ! Il primo giocatore che manda un suo pezzo al Memorial Institute [[clicca qui. -> G3Istituto]]
-  if !$evStatua:
+  if !$evStatua && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **La statua – Foundry**
     block hubDetails:
@@ -688,17 +690,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **L'assegno in bianco – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G3Patto]]
-  if !$evFuneraleLomax:
+  if !$evFuneraleLomax && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il funerale del farmacista – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G3FuneraleLomax]]
-  if !$evBanca3:
+  if !$evBanca3 && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il conto del vecchio – Bank**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Bank [[clicca qui. -> G3Banca]]
-  if !$evNell:
+  if !$evNell && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Un funerale – Cemetery**
     block hubDetails:
@@ -707,6 +709,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
     ! **Evento del secondo Round**
   block hubDetails:
     > L'Istituto di scienze sulla collina ha cambiato idea: adesso offre una fortuna per la formula del sale, e una cattedra a chi la porta. I professori vengono alla tenuta in automobile, con i guanti.
+  block hubFixed:
+    include Traguardi
+    include VociG3
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G3R2" next="G3Cronaca2"
@@ -775,24 +780,22 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       else:
         ! Aprite la Village Chronicle alla sezione **Fear of the Unknown** ({icon:S2_ScenarioIcon}) e andate a **pagina 21**: la notte.
   set hub = "G3R3"
-  include Traguardi
-  include VociG3
-  if !$evMunicipio:
+  if !$evMunicipio && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il notaio al catasto – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G3Municipio]]
-  if !$evRecita:
+  if !$evRecita && $filone3 != "b":
     block hubTitle:
       ! {icon:Storybook} **L'ultima recita – Traveling Caravan**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Traveling Caravan [[clicca qui. -> G3Recita]]
-  if !$evTomba3:
+  if !$evTomba3 && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **La tomba del vecchio – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G3Tomba]]
-  if !$evEmporio:
+  if !$evEmporio && $filone3 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il magazzino di Lomax – General Store**
     block hubDetails:
@@ -805,6 +808,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
     ! **Fine della Generazione**
   block hubDetails:
     > Il cielo sopra la città è basso e giallo. In ogni casa si chiudono le imposte. Stanotte il notaio leggerà il testamento per l'ultima volta.
+  block hubFixed:
+    include Traguardi
+    include VociG3
   [[Clicca qui alla Fine della Generazione per continuare... ~> 0]]
   fragment 0:
     ui endOfRound progress="G3R3" next="G3Dose"

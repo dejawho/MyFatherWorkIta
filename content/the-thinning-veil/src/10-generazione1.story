@@ -74,15 +74,18 @@
   [[Di studiare i colpi con metodo, come avrebbe fatto il padre. ~> metodo]]
   [[Niente: cambi discorso e parli del tempo. ~> niente]]
   fragment prete:
+    set filone1 = "a"
     set fede = $fede - 1
     set velo = $velo - 1
     > La proposta cade nel silenzio come un cucchiaio sul pavimento. Poi qualcuno annuisce, e qualcun altro alza le spalle. Padre Anzelm viene il pomeriggio stesso, benedice ogni stanza, perfino le gabbie del laboratorio, e se ne va con l'aria di chi ha messo una toppa su un vestito che non durerà.
     [[Continua... => G1R1]]
   fragment metodo:
+    set filone1 = "b"
     set velo = $velo + 1
     > La proposta piace più di quanto ti aspettassi: in fondo siete scienziati, o figli di uno scienziato. In un pomeriggio la camera del padre diventa un osservatorio: un orologio a pendolo, un quaderno con le colonne per l'ora, il numero dei colpi e la parete, un filo di seta teso da un muro all'altro con tre campanelli. Quella notte i campanelli suonano tutti e tre, nell'ordine giusto.
     [[Continua... => G1R1]]
   fragment niente:
+    set filone1 = "b"
     > Parli del tempo, delle strade, del prezzo della legna. Gli altri ti seguono con sollievo. È una conversazione lunga, educata, completamente inutile; e alla fine della colazione tutti sanno, senza bisogno di dirlo, che stanotte nessuno spegnerà la candela.
     [[Continua... => G1R1]]
 
@@ -95,8 +98,7 @@
       ! Aprite la Village Chronicle alla sezione **The Cost of Disease** ({icon:S1_ScenarioIcon}) e andate a **pagina 1**.
       include PreparaFolla
   set hub = "G1R1"
-  include Traguardi
-  if !$evTubo:
+  if !$evTubo && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il tubo nella tomba – Cemetery**
     block hubDetails:
@@ -106,17 +108,17 @@
       ! {icon:Storybook} **Il gioco del bambino – Blacksmith**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Blacksmith [[clicca qui. -> G1Fabbro]]
-  if !$evCarro:
+  if !$evCarro && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il carro vuoto – Traveling Caravan**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Traveling Caravan [[clicca qui. -> G1Carro]]
-  if !$evCodicillo:
+  if !$evCodicillo && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il codicillo – Town Hall**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Town Hall [[clicca qui. -> G1Codicillo]]
-  if !$evDagherrotipo:
+  if !$evDagherrotipo && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il dagherrotipo – Farmer's Market**
     block hubDetails:
@@ -125,6 +127,8 @@
     ! **Evento del primo Round**
   block hubDetails:
     > Una carovana si è fermata ai margini del villaggio. Si dice che a bordo viaggi una donna che parla con i morti, e che i morti le rispondano.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G1R1" next="G1Seduta"
@@ -361,17 +365,16 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       set _SetupImage = "VillageChronicleCover"
       ! Andate a **pagina 2** della Village Chronicle, sezione **The Cost of Disease** ({icon:S1_ScenarioIcon}).
   set hub = "G1R2"
-  include Traguardi
   block hubTitle:
     ! {icon:S1_HeartToken} **Conforto**
   block hubDetails:
     ! Il tuo patrono ti dà un cuore ogni volta che fai quello che dice la sua Dubious Bartering card. In Chiesa, il cuore stampato sulla pagina ti fa guadagnare un Charity token.
-  if !$evBanca:
+  if !$evBanca && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il conto del padre – Bank**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Bank [[clicca qui. -> G1Banca]]
-  if !$evVedova:
+  if !$evVedova && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **La vedova del mugnaio – Farmer's Market**
     block hubDetails:
@@ -381,12 +384,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **Il ghiaccio – Park**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Park [[clicca qui. -> G1Stagno]]
-  if !$evTerreno:
+  if !$evTerreno && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il terreno accanto al cimitero – Builder's Office**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Builder's Office [[clicca qui. -> G1Terreno]]
-  if !$evChiavi:
+  if !$evChiavi && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **Le chiavi della tenuta – Blacksmith**
     block hubDetails:
@@ -395,6 +398,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
     ! **Evento del secondo Round**
   block hubDetails:
     > Qualcuno nel villaggio scrive lettere, e non le firma. Le buste arrivano senza francobollo, e nessuno le ha viste arrivare.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     ui endOfRound progress="G1R2" next="G1Lettere"
@@ -611,13 +616,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       else:
         ! Andate a **pagina 3** della Village Chronicle, sezione **The Cost of Disease** ({icon:S1_ScenarioIcon}).
   set hub = "G1R3"
-  include Traguardi
-  if !$evSacrestia:
+  if !$evSacrestia && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **La porta della sacrestia – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G1Sacrestia]]
-  if !$evSindaco:
+  if !$evSindaco && $filone1 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il voto del Sindaco – Town Hall**
     block hubDetails:
@@ -627,12 +631,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       ! {icon:Storybook} **Lo studente di medicina – Farmer's Market**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Farmer's Market [[clicca qui. -> G1Studente]]
-  if !$evLezione:
+  if !$evLezione && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **La lezione – Traveling Caravan**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Traveling Caravan [[clicca qui. -> G1Lezione]]
-  if !$evPanchina:
+  if !$evPanchina && $filone1 != "a":
     block hubTitle:
       ! {icon:Storybook} **La panchina – Park**
     block hubDetails:
@@ -645,6 +649,8 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
     ! **Fine della Generazione**
   block hubDetails:
     > Il villaggio dovrà decidere che cosa fare della donna del carro.
+  block hubFixed:
+    include Traguardi
   [[Clicca qui alla Fine della Generazione per continuare... ~> 0]]
   fragment 0:
     ui endOfRound progress="G1R3" next="G1Fine"

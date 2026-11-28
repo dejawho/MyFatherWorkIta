@@ -27,11 +27,13 @@
   [[Comprate le case. ~> compra]]
   [[Cercate le famiglie partite, prima. ~> cerca]]
   fragment compra:
+    set filone2 = "a"
     set fiducia = $fiducia + 1
     > Firmate, pagate pochissimo, e la settimana dopo una squadra di operai del paese è già al lavoro: tetti nuovi, finestre nuove, intonaco bianco. Lavorano senza paga, sorridendo. Quando chiedete perché, rispondono che è un piacere aiutare i vicini.
     block setupEvent next=G2R1:
       ! Ogni giocatore guadagna $2.
   fragment cerca:
+    set filone2 = "b"
     set ronda = $ronda + 1
     > Scrivete a tutte le famiglie partite, agli indirizzi lasciati in comune. Arrivano tre risposte. I Mulder sono a Rotterdam, poveri e contenti; i De Graaf in America. La terza è di un'affittacamere della città: la vedova Brink è morta, da sola. Nessuno vuole tornare. L'ultima lettera, quella dei Mulder, finisce così: *Là si sta troppo bene. Noi preferiamo stare male.*
     block setupEvent next=G2R1:
@@ -54,9 +56,7 @@
       if $pietra == "torbiera":
         ! La pietra {icon:S3_CrownToken} resta sul **Park**: è nella torbiera.
   set hub = "G2R1"
-  include VociComuni
-  include VociRonda
-  if !$evScuola:
+  if !$evScuola && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **I disegni dei bambini – Church**
     block hubDetails:
@@ -71,22 +71,22 @@
       ! {icon:Storybook} **La vanga di Gerrit – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G2VangaChi]]
-  if !$evRovine:
+  if !$evRovine && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Le case in rovina – Builder's Office**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Builder's Office [[clicca qui. -> G2Rovine]]
-  if !$evPiet:
+  if !$evPiet && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il segretario – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G2Piet]]
-  if !$evGhiaccio:
+  if !$evGhiaccio && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il ghiaccio dello stagno – Park**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Park [[clicca qui. -> G2Ghiaccio]]
-  if !$evMulder:
+  if !$evMulder && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il carro dei Mulder – Traveling Caravan**
     block hubDetails:
@@ -99,6 +99,9 @@
       > Dalla piazza si vede la torre della tenuta, con le catene di ferro che il capomastro Lambert le mise intorno qualche anno fa. Non si è mossa di un dito. I bambini la chiamano "la torre in prigione".
     if $pietra == "torbiera":
       > Nel punto della luce, nella torbiera, dove la pietra dorme, il ghiaccio non si forma mai. I pattinatori, d'inverno, ci girano intorno senza guardare.
+  block hubFixed:
+    include VociComuni
+    include VociRonda
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra
@@ -296,9 +299,7 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       set _SetupImage = "S3_ParadoxToken"
       ! Mettete un token {icon:S3_ParadoxToken} sul **Farmer's Market**.
   set hub = "G2R2"
-  include VociComuni
-  include VociRonda
-  if !$evCoro:
+  if !$evCoro && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il coro – Church**
     block hubDetails:
@@ -308,27 +309,27 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       ! {icon:Storybook} **La pietra, di notte – Park**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Park [[clicca qui. -> G2FurtoChi]]
-  if !$evRespiro:
+  if !$evRespiro && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Un respiro – Cemetery**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Cemetery [[clicca qui. -> G2Respiro]]
-  if !$evBanco:
+  if !$evBanco && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il banco di Fokke – Farmer's Market**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Farmer's Market [[clicca qui. -> G2Banco]]
-  if !$evApprendista2:
+  if !$evApprendista2 && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **L'apprendista del fabbro – Blacksmith**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Blacksmith [[clicca qui. -> G2Apprendista]]
-  if !$evCassa:
+  if !$evCassa && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **La cassa del sindacato – Laborer's Union**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Laborer's Union [[clicca qui. -> G2Cassa]]
-  if !$evWessel2:
+  if !$evWessel2 && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il giubileo del sindaco – Town Hall**
     block hubDetails:
@@ -341,6 +342,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Maturità prima di conti
       > Alla tenuta arrivano inviti a ogni festa, ogni battesimo, ogni matrimonio. Vi vogliono tutti. Vi aspettano tutti.
     elif $fiducia <= -2:
       > Alla tenuta non arriva più nessuno. La posta la lasciano al cancello. Il lattaio suona e se ne va prima che apriate.
+  block hubFixed:
+    include VociComuni
+    include VociRonda
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra
@@ -515,19 +519,17 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       set _SetupImage = "S3_ParadoxToken"
       ! Mettete un token {icon:S3_ParadoxToken} sul **Park**.
   set hub = "G2R3"
-  include VociComuni
-  include VociRonda
   if !$evScavo:
     block hubTitle:
       ! {icon:Storybook} **Lo scavo – Park**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Park [[clicca qui. -> G2Scavo]]
-  if !$evGerrit:
+  if !$evGerrit && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **I due Tammer – Farmer's Market**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Farmer's Market [[clicca qui. -> G2Gerrit]]
-  if !$evJoost:
+  if !$evJoost && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Il termometro – Town Hall**
     block hubDetails:
@@ -537,12 +539,12 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
       ! {icon:Storybook} **Il vecchio pastore – Church**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo alla Church [[clicca qui. -> G2Pastore]]
-  if !$evMacerie:
+  if !$evMacerie && $filone2 != "a":
     block hubTitle:
       ! {icon:Storybook} **Le case che sprofondano – Builder's Office**
     block hubDetails:
       ! Il primo giocatore che manda un suo pezzo al Builder's Office [[clicca qui. -> G2Macerie]]
-  if !$evSiebe:
+  if !$evSiebe && $filone2 != "b":
     block hubTitle:
       ! {icon:Storybook} **Il quaderno del becchino – Cemetery**
     block hubDetails:
@@ -551,6 +553,9 @@ poi: Poi eseguite tutte le azioni di Inizio Round della Vecchiaia prima di conti
     ! **Evento del terzo Round**
   block hubDetails:
     > Gerrit Tammer scava ogni notte, nel punto della luce, con una lanterna e la vanga del padre. Il consiglio ha mandato due volte una lettera di diffida, molto cortese. Nel paese ordinato di {$townname}, ai margini della torbiera, si allarga ogni settimana una ferita di torba nera.
+  block hubFixed:
+    include VociComuni
+    include VociRonda
   [[Clicca qui alla fine del Round per passare al Round successivo... ~> 0]]
   fragment 0:
     include SetePietra
