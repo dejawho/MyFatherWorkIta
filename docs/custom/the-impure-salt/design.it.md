@@ -333,6 +333,19 @@ Come _Il Velo Sottile_:
 - **Verifiche:** 8/8 finali nel tester, nessun vicolo cieco; il test completo nel browser gioca
   una partita anche di questo scenario.
 
+**Filoni e voci fisse (novembre 2026).** Come negli originali, una pagina di Round mostra pochi
+eventi dei Luoghi alla volta (in media 4, al massimo 5): ogni Generazione ha due filoni
+(`filone1`–`filone3`, "a" o "b"), fissati dalla scelta di famiglia d'apertura; gli eventi che servono
+alla trama (ruoli, oggetti, prerequisiti, coppie già alternative) restano in entrambi, gli altri in uno.
+Un evento di un filone ha la condizione `$filoneN != "<l'altro>"`, così una partita salvata prima
+(filone vuoto) li vede tutti. Traguardi e voci comuni stanno in fondo, prima del link al Round successivo, in un `block hubFixed:`, che l'app
+mostra come un riquadro compatto ("Sempre in gioco"). Le scelte d'apertura:
+- Generazione 1: `G1JournalFine` (`chiudi` → a, `lavora` → b, `vendi` → a).
+- Generazione 2: `G2SognoFine` (`vendi` → a, `rifiuta` → b).
+- Generazione 3: `G3Cappotto` (`brucia` → a, `appendi` → b, `teatro` → b).
+- Filone a: `G1Tomba`, `G1Parco`, `G1Duello`, `G1Asilo`, `G2Elezioni`, `G2Festa`, `G2Padiglione`, `G2Ricatto`, `G3Fabbro`, `G3Banca`, `G3Statua`, `G3Municipio`, `G3Recita`.
+- Filone b: `G1Muratori`, `G1Parroco`, `G1Nozze`, `G1Ronda`, `G2Lapide`, `G2Sindacato`, `G2Teatro`, `G2Becchino`, `G2Bastone`, `G2Chiesa`, `G3Boccette`, `G3Archivio`, `G3Nell`, `G3FuneraleLomax`, `G3Tomba`, `G3Emporio`.
+
 ## 12. Decisioni
 
 1. **Titolo:** _Il Sale Impuro_.

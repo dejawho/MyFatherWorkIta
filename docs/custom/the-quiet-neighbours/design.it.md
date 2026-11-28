@@ -438,6 +438,19 @@ Come gli altri due:
 - **Voci:** le voci generate per il prologo e le tre introduzioni (pagine `Vicini*`).
 - **Verifiche:** 8/8 finali nel tester, nessun vicolo cieco, il test completo nel browser.
 
+**Filoni e voci fisse (novembre 2026).** Come negli originali, una pagina di Round mostra pochi
+eventi dei Luoghi alla volta (in media 4, al massimo 5): ogni Generazione ha due filoni
+(`filone1`–`filone3`, "a" o "b"), fissati dalla scelta di famiglia d'apertura; gli eventi che servono
+alla trama (ruoli, oggetti, prerequisiti, coppie già alternative) restano in entrambi, gli altri in uno.
+Un evento di un filone ha la condizione `$filoneN != "<l'altro>"`, così una partita salvata prima
+(filone vuoto) li vede tutti. Traguardi e voci comuni stanno in fondo, prima del link al Round successivo, in un `block hubFixed:`, che l'app
+mostra come un riquadro compatto ("Sempre in gioco"). Le scelte d'apertura:
+- Generazione 1: `G1JournalFine` (`entra` → a, `via` → b).
+- Generazione 2: `G2Inizio` (`compra` → a, `cerca` → b).
+- Generazione 3: `VSG3Intro` (Fokke svegliato → a, altrimenti b).
+- Filone a: `G1Fokke`, `G1Wessel`, `G1Carovana`, `G1Pozzo`, `G1Pastore`, `G1Mugnaio`, `G1Banca`, `G1Sindaco`, `G1Lambert`, `G2Piet`, `G2Rovine`, `G2Coro`, `G2Banco`, `G2Wessel`, `G2Gerrit`, `G2Siebe`, `G3Bram`, `G3Monumento`, `G3Giornali`, `G3Hendrik`, `G3Mostra`, `G3Ultimi`, `G3Emporio`.
+- Filone b: `G1Cane`, `G1Torre`, `G1Tomba`, `G1Mani`, `G1Fosse`, `G1Libri`, `G1Apprendista`, `G1BagnoChi`, `G2Scuola`, `G2Mulder`, `G2Ghiaccio`, `G2Respiro`, `G2Apprendista`, `G2Cassa`, `G2Joost`, `G2Macerie`, `G3Nozze`, `G3Tecnico`, `G3Report`, `G3Neeltje`, `G3Pastore`, `G3Mercato`, `G3Carovana`.
+
 ## 12. Decisioni
 
 Approvate dall'autore (novembre 2026):

@@ -276,6 +276,19 @@ Seguono la regola dell'app: la pagina segreta ha in cima il testo di passaggio d
 - **Verifiche:** il tester controlla che tutti gli 8 finali siano raggiungibili e che non ci
   siano vicoli ciechi; il test completo nel browser gioca una partita anche di questo scenario.
 
+**Filoni e voci fisse (novembre 2026).** Come negli originali, una pagina di Round mostra pochi
+eventi dei Luoghi alla volta (in media 4, al massimo 5): ogni Generazione ha due filoni
+(`filone1`–`filone3`, "a" o "b"), fissati dalla scelta di famiglia d'apertura; gli eventi che servono
+alla trama (ruoli, oggetti, prerequisiti, coppie già alternative) restano in entrambi, gli altri in uno.
+Un evento di un filone ha la condizione `$filoneN != "<l'altro>"`, così una partita salvata prima
+(filone vuoto) li vede tutti. Traguardi e voci comuni stanno in fondo, prima del link al Round successivo, in un `block hubFixed:`, che l'app
+mostra come un riquadro compatto ("Sempre in gioco"). Le scelte d'apertura:
+- Generazione 1: `G1ColpiFine` (`prete` → a, `metodo` → b, `niente` → b).
+- Generazione 2: `G2AntFine` (`scrivi` → a, `taci` → b).
+- Generazione 3: `G3AntFine` (`si` → a, `no` → b, `forse` → b).
+- Filone a: `G1Tubo`, `G1Codicillo`, `G1Vedova`, `G1Banca`, `G1Sacrestia`, `G1Sindaco`, `G2Tubo`, `G2Fondamenta`, `G2Fotografo`, `G2Coprifuoco`, `G2Fossa`, `G2Medico`, `G3Archivio`, `G3Conto`, `G3Offerta`, `G3Inviti`, `G3Vigilia`.
+- Filone b: `G1Carro`, `G1Dagherrotipo`, `G1Terreno`, `G1Chiavi`, `G1Lezione`, `G1Panchina`, `G2Stagno2`, `G2Gioco`, `G2Casa`, `G2Mulino`, `G2Becchini`, `G2Mano`, `G3Pompe`, `G3Cilindro`, `G3Censimento`, `G3Fosforo`, `G3Corrente`, `G3Tomba`, `G3Campane`, `G3Visitatori`.
+
 ## 11. Piano di lavoro
 
 1. **Scheletro** (fatto, novembre 2026): tutte le pagine con la logica completa (variabili, scelte, votazioni,

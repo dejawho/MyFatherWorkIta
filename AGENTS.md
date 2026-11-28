@@ -79,7 +79,11 @@ content/ (JSON, edited directly) ──engine──▶ story tester
   is missing is simply not lost). A tie between players names who wins among the tied
   ("vince, tra i pari, il primo in ordine di turno") or who chooses ("il Primo Giocatore
   sceglie tra i pari"), never just "vince il Primo Giocatore", who may not be among them; a
-  tied yes/no vote is decided by the Start Player.
+  tied yes/no vote is decided by the Start Player. Like the originals, a round page shows few
+  location events at once (3 to 5): each Generation has two threads (`filone1`–`filone3`, "a"
+  or "b", set by the family's opening choice), events needed by the plot show in both, the
+  others in one; milestones and standing rules go in one `block hubFixed:` (a compact box) at
+  the end, before the link to the next round.
 - **Voice generator** (`tools/voice/`, Python via `uv`): generated voices for voiced pages in
   every reading mode, each in one language. English: Emma, George (Kokoro, CPU,
   `task content:voices`); Italian: Sara, Nicola (Chatterbox, cloned from Kokoro clips in
