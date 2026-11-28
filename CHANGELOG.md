@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/dejawho/MyFatherWorkIta/compare/v0.11.1...v0.12.0) (2026-11-28)
+
+
+### Features
+
+* the fan-made scenarios show a few events at a time, and what holds all round in one box ([9fe5b2f](https://github.com/dejawho/MyFatherWorkIta/commit/9fe5b2f56f44736eca7ece5f46f0e9c08ee45071))
+
 ## [0.11.1](https://github.com/dejawho/MyFatherWorkIta/compare/v0.11.0...v0.11.1) (2026-11-17)
 
 
